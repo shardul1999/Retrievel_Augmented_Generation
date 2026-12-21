@@ -1,5 +1,33 @@
 **Notebook 2: Tool calling, in brief**
 
+**Purple:** the model decides. **Green:** my code acts.
+
+```mermaid
+flowchart TD
+    subgraph S["Setup"]
+        A["Start Ollama and download 2 models"] --> B["Embed the 5 SOPs and build retrieve()"]
+    end
+    subgraph T["Tool calling"]
+        C["Wrap retrieve() as the search_sops tool"] --> D["Call 1: question + tool list"]
+        D --> E["Model replies with a tool request, not an answer"]
+        E --> F["My code runs search_sops and adds the results to the conversation"]
+        F --> G["Call 2: whole conversation sent again"]
+        G --> H["Model answers from the results"]
+    end
+    subgraph X["Fixing the answer"]
+        I["Problem: made-up claims not in any SOP"] --> J["Fix: repeat calls 1 and 2 with a system message: use only the results and cite"]
+        J --> K["Made-up claims gone"]
+    end
+    B --> C
+    H --> I
+
+    classDef model fill:#EEEDFE,stroke:#534AB7,color:#26215C
+    classDef code fill:#E1F5EE,stroke:#0F6E56,color:#04342C
+    class E,H model
+    class C,D,F,G code
+```
+
+
 **Goal:** let the model decide when to search company SOPs, instead of my code always searching first.
 
 **Setup**
