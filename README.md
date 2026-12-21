@@ -2,6 +2,25 @@
 
 Notebooks built from scratch with open models while learning AI engineering. They use five sample company rules (SOPs), with no RAG or agent framework.
 
+```mermaid
+sequenceDiagram
+    actor User
+    participant App as App (my code)
+    participant Model as LLM
+    participant Tool as Tool (search_sops, web search or MCP)
+
+    User->>App: Asks a question
+    App->>Model: Call 1 - system message, chat history, question, list of tools
+    Model-->>App: Tool request, no answer yet
+    App->>Tool: Runs the tool
+    Tool-->>App: Results
+    Note over App,Tool: Retrieval and augmentation - done by the app
+    App->>Model: Call 2 - everything from call 1, the tool request and the results
+    Note over Model: Generation - done by the model
+    Model-->>App: Answer
+    App->>User: Shows the answer
+```
+
 ## What I learned
 
 **Notebook 1: LLM basics and RAG**
